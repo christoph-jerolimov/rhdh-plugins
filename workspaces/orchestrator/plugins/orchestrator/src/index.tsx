@@ -134,7 +134,10 @@ export const orchestratorEntityContent = EntityContentBlueprint.make({
   name: 'workflows',
   params: {
     path: '/workflows',
-    title: 'Workflows',
+    // See the cast note on `orchestratorPage`.
+    title: orchestratorTranslationRef(
+      'page.tabs.workflows',
+    ) as TranslationRefTuple<undefined>,
     filter: isOrchestratorCatalogTabAvailable,
     loader: () =>
       import('./components/catalogComponents/CatalogTab').then(m => (

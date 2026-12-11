@@ -93,7 +93,7 @@ describe('orchestrator NFS Recipe A', () => {
   it('declares the Workflows entity content title and path the catalog reads', () => {
     expect(orchestratorEntityContent).toBeDefined();
     expect(nfsPluginSource).toMatch(
-      /EntityContentBlueprint\.make\(\{[\s\S]*?name:\s*'workflows'[\s\S]*?path:\s*'\/workflows'[\s\S]*?title:\s*'Workflows'/,
+      /EntityContentBlueprint\.make\(\{[\s\S]*?name:\s*'workflows'[\s\S]*?path:\s*'\/workflows'[\s\S]*?title:\s*orchestratorTranslationRef\(\s*'page\.tabs\.workflows',?\s*\)/,
     );
   });
 
