@@ -100,7 +100,7 @@ describe('orchestrator NFS Recipe A', () => {
   it('declares the Orchestrator page title and path', () => {
     expect(orchestratorPage).toBeDefined();
     expect(nfsPluginSource).toMatch(
-      /PageBlueprint\.make\(\{[\s\S]*?path:\s*'\/orchestrator'[\s\S]*?title:\s*'Orchestrator'/,
+      /PageBlueprint\.make\(\{[\s\S]*?path:\s*'\/orchestrator'[\s\S]*?title:\s*orchestratorTranslationRef\(\s*'page\.title',?\s*\)/,
     );
   });
 });
