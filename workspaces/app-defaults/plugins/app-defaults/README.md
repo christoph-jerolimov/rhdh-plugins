@@ -23,6 +23,16 @@ The module provides:
 
 - Sidebar items and groups declared in `app-config.yaml` under `app.sidebar`, merged with the contributed ones (see [Sidebar items from app-config](#sidebar-items-from-app-config)). Optional org default for pin state: [Default sidebar pin state](#default-sidebar-pin-state)
 - Extensible scaffolder template card (`templateCardExtension`)
+- Scaffolder template forms rendered with Backstage UI (BUI) by default (upstream Backstage defaults to MUI). Switch back to the MUI form from `app-config.yaml`:
+
+  ```yaml
+  app:
+    extensions:
+      - sub-page:scaffolder/templates:
+          config:
+            enableBackstageUi: false
+  ```
+
 - Localized page layout (`component:app/core-page-layout`, replacing the default of `@backstage/plugin-app`): the page header title, tabs and breadcrumbs that `PageBlueprint` / `SubPageBlueprint` pass as plain English strings (e.g. Settings, Scaffolder, DevTools) are looked up in the `@red-hat-developer-hub/backstage-plugin-app-react` translations — titles under `pages.<title>` (shared with the sidebar), tab labels under `pageTabs.<title>`. Unknown titles keep their English label; add a key to the app-react translations (and each locale) to localize a new one
 - Common RHDH icon catalog via `IconBundleBlueprint` (`icon-bundle:app/common`) — same IDs as the legacy `CommonIcons` map (`home`, `group`, `category`, `extension`, `school`, `add`, `developerHub`, …)
 - **Plugin overrides** (via the default feature loader) for catalog, catalog-graph, API docs, TechDocs, and scaffolder — including empty-state pages and **RHDH catalog entity page defaults** (see below)
@@ -223,7 +233,7 @@ Override entry points (for advanced installs):
 | `./catalog-plugin-override`           | Catalog index empty state, overview layout, Dependencies / System Diagram tabs, card attachments |
 | `./catalog-graph-plugin-override`     | Graph empty state, RHDH relations graph cards                                                    |
 | `./api-docs-plugin-override`          | API docs empty state, definition card hidden on Overview, API cards on Dependencies              |
-| `./scaffolder-plugin-override`        | Scaffolder empty state                                                                           |
+| `./scaffolder-plugin-override`        | Scaffolder empty state, BUI template form by default                                             |
 | `./docs-plugin-override`              | TechDocs empty state                                                                             |
 | `./global-header`                     | Default toolbar widgets and dropdown menu items (`pluginId: 'global-header'`)                    |
 | `./global-header-module`              | Global header wrapper + system icons only (no default toolbar/menu items)                        |

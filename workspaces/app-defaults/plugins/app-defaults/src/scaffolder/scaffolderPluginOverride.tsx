@@ -20,7 +20,11 @@ import { CustomScaffolderPage } from './CustomScaffolderPage';
 
 /**
  * Override of the Backstage scaffolder plugin that adds an empty state
- * when no templates are available.
+ * when no templates are available and renders the template form with
+ * Backstage UI (BUI) by default.
+ *
+ * Set `enableBackstageUi: false` in the `sub-page:scaffolder/templates`
+ * extension config to switch back to the MUI form.
  *
  * @public
  */
@@ -28,8 +32,19 @@ export const scaffolderPluginOverride: typeof scaffolderPlugin =
   scaffolderPlugin.withOverrides({
     extensions: [
       scaffolderPlugin.getExtension('sub-page:scaffolder/templates').override({
-        factory(originalFactory) {
-          const original = originalFactory();
+        factory(originalFactory, { config, node }) {
+          // Upstream defaults `enableBackstageUi` to false, so the parsed
+          // config can't tell "unset" from an explicit false. Read the raw
+          // extension config to default to BUI unless it is opted out.
+          const rawConfig = node.spec.config as
+            | { enableBackstageUi?: boolean }
+            | undefined;
+          const original = originalFactory({
+            config: {
+              ...config,
+              enableBackstageUi: rawConfig?.enableBackstageUi ?? true,
+            },
+          });
           const originalElement = original.get(coreExtensionData.reactElement);
           return [
             ...original,
