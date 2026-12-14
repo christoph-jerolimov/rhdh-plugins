@@ -412,6 +412,9 @@ export const EditQuestionsDialog = ({
   onClose,
 }: EditQuestionsDialogProps) => {
   const { t } = useTranslation();
+  // These messages contain literal `$${{…}}` template syntax and declare no
+  // interpolation options; bypass the typed overloads so they render as-is.
+  const tLiteral = t as unknown as (key: string) => string;
   const [draftQuestions, setDraftQuestions] = useState(questions);
   const [draftSteps, setDraftSteps] = useState(questionSteps);
   const [selectedStepId, setSelectedStepId] = useState(
@@ -1304,7 +1307,7 @@ export const EditQuestionsDialog = ({
                               {isActiveTextQuestion(question) ? (
                                 <TextField
                                   label={t('builder.questions.displayText')}
-                                  description={t(
+                                  description={tLiteral(
                                     'builder.questions.displayTextHelper',
                                   )}
                                   value={question.displayText ?? ''}
@@ -1362,7 +1365,7 @@ export const EditQuestionsDialog = ({
                                   </Text>
                                   <TextField
                                     label={t('builder.questions.fetchUrl')}
-                                    description={t(
+                                    description={tLiteral(
                                       'builder.questions.fetchUrlHelper',
                                     )}
                                     value={question.fetch?.url ?? ''}
@@ -1401,7 +1404,7 @@ export const EditQuestionsDialog = ({
                                   />
                                   <TextField
                                     label={t('builder.questions.fetchHeaders')}
-                                    description={t(
+                                    description={tLiteral(
                                       'builder.questions.fetchHeadersHelper',
                                     )}
                                     value={question.fetch?.headersJson ?? ''}
@@ -1416,7 +1419,7 @@ export const EditQuestionsDialog = ({
                                   'POST' ? (
                                     <TextField
                                       label={t('builder.questions.fetchBody')}
-                                      description={t(
+                                      description={tLiteral(
                                         'builder.questions.fetchBodyHelper',
                                       )}
                                       value={question.fetch?.bodyJson ?? ''}
@@ -1706,7 +1709,7 @@ export const EditQuestionsDialog = ({
                                   </Text>
                                   <TextField
                                     label={t('builder.questions.validateUrl')}
-                                    description={t(
+                                    description={tLiteral(
                                       'builder.questions.validateUrlHelper',
                                     )}
                                     value={question.validate?.url ?? ''}
@@ -1748,7 +1751,7 @@ export const EditQuestionsDialog = ({
                                     label={t(
                                       'builder.questions.validateHeaders',
                                     )}
-                                    description={t(
+                                    description={tLiteral(
                                       'builder.questions.validateHeadersHelper',
                                     )}
                                     value={question.validate?.headersJson ?? ''}
