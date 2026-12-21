@@ -24,6 +24,7 @@ import {
   scorecardAlertsDemoModule,
   topologyAlertsDemoModule,
 } from './modules/entity-alerts-demo';
+import { routingDemoPlugin } from './modules/routing-demo';
 import { sidebarDemoModule } from './modules/sidebar-demo';
 import { templateCardDemoModule } from './modules/template-card-demo';
 
@@ -43,6 +44,8 @@ export default createApp({
     scorecardAlertsDemoModule,
     topologyAlertsDemoModule,
     kubernetesAlertsDemoModule,
+    // Five pages that link to each other to verify the NFS routing.
+    routingDemoPlugin,
     sidebarDemoModule,
     templateCardDemoModule,
   ],
