@@ -17,10 +17,8 @@
 import {
   createExtensionInput,
   createFrontendModule,
-  useAnalytics,
 } from '@backstage/frontend-plugin-api';
 import { AppRootWrapperBlueprint } from '@backstage/plugin-app-react';
-import { BUIProvider } from '@backstage/ui';
 
 import {
   ApplicationDrawer,
@@ -28,8 +26,10 @@ import {
 } from '@red-hat-developer-hub/backstage-plugin-app-react';
 
 /**
- * App-root layout wrapper that provides BUI routing and analytics context to
- * the application and hosts the extensible application drawer.
+ * App-root layout wrapper that hosts the extensible application drawer.
+ *
+ * BUI routing and analytics context is provided by the upstream app root
+ * (`@backstage/plugin-app`), so no additional `BUIProvider` is needed here.
  *
  * The wrapper keeps the existing `app-root-wrapper:app/drawer` extension ID so
  * existing `AppDrawerContentBlueprint` contributions continue to attach.
@@ -49,9 +49,7 @@ export const appLayoutExtension = AppRootWrapperBlueprint.makeWithOverrides({
     const contents = inputs.drawers.map(d => d.get(appDrawerContentDataRef));
     return originalFactory({
       component: ({ children }) => (
-        <BUIProvider useAnalytics={useAnalytics}>
-          <ApplicationDrawer contents={contents}>{children}</ApplicationDrawer>
-        </BUIProvider>
+        <ApplicationDrawer contents={contents}>{children}</ApplicationDrawer>
       ),
     });
   },
