@@ -14,6 +14,7 @@ fixtures).
 | `@red-hat-developer-hub/backstage-plugin-mui4-test`          | Material UI v4 fixture pages               |
 | `@red-hat-developer-hub/backstage-plugin-mui5-test`          | Material UI v5 fixture pages               |
 | `@red-hat-developer-hub/backstage-plugin-qe-theme`           | QE dynamic theme loading fixture           |
+| `@red-hat-developer-hub/backstage-plugin-navigation-test`    | New frontend system routing fixture pages  |
 
 `packages/app` + `packages/backend` host the fixture plugins together for
 local/e2e runs (`app-config.yaml` uses `packages: all`).
@@ -34,6 +35,13 @@ The suite lives in
 `packages/app/e2e-tests/fixture-pages-a11y.spec.ts` (“Verify accessibility of
 the test pages”). Keep BCC / BUI / MUI nav titles and tab labels stable; the
 test asserts them (for example BCC `Card example`, BUI `Card Example`).
+
+Routing of the new frontend system is covered by
+`packages/app/e2e-tests/navigation-test.spec.ts`. It clicks all links between
+the catalog entity content tab, the page and the three sub pages of the
+navigation-test plugin (BUI `Link`, core-components `Link` and an HTML button
+that calls `navigate()`) and checks that none of them reloads the complete
+page.
 
 Theme shell / picker / font checks for the RHDH theme itself remain in
 **app-defaults** (`e2e-tests/custom-theme.spec.ts`).

@@ -47,6 +47,7 @@
     "@red-hat-developer-hub/backstage-plugin-bui-test": "workspace:^",
     "@red-hat-developer-hub/backstage-plugin-mui4-test": "workspace:^",
     "@red-hat-developer-hub/backstage-plugin-mui5-test": "workspace:^",
+    "@red-hat-developer-hub/backstage-plugin-navigation-test": "workspace:^",
     "react": "^18.0.2",
     "react-dom": "^18.0.2",
     "react-router": "^6.30.2",
