@@ -115,6 +115,8 @@ import { myPluginTranslationRef } from './ref';
 
 const myPluginTranslationDe = createTranslationMessages({
   ref: myPluginTranslationRef,
+  // Enables the type check that all keys of the ref are translated
+  full: true,
   messages: {
     // CRITICAL: Use flat dot notation, not nested objects
     'page.title': 'Mein Plugin',
