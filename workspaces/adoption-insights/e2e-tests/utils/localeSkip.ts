@@ -29,3 +29,16 @@ export function skipIfLocales(
     test.skip(true, reason);
   }
 }
+
+/**
+ * Locale that runs the tests which assert on data stored in the backend.
+ * All locale projects share one app instance (and its database), so these
+ * tests would see each other's events if they ran for every locale.
+ */
+export const DATA_TEST_LOCALE = 'en';
+
+export const DATA_TEST_SKIP_REASON = `Asserts on backend data, runs only for the ${DATA_TEST_LOCALE} locale`;
+
+export function isDataTestLocale(testInfo: TestInfo): boolean {
+  return testInfo.project.name === DATA_TEST_LOCALE;
+}

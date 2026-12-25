@@ -1,0 +1,3 @@
+# Needed so Playwright can intercept POST /api/permission/authorize.
+permission:
+  enabled: true

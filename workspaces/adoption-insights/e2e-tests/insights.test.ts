@@ -44,6 +44,7 @@ import {
   performSearch,
 } from './utils/events';
 import { installMockAdoptionInsightsPermission } from './utils/permissionUtils';
+import { DATA_TEST_SKIP_REASON, isDataTestLocale } from './utils/localeSkip';
 
 test.describe.configure({ mode: 'serial' });
 
@@ -172,7 +173,9 @@ test('Top plugins shows data', async () => {
   await expect(panel.locator('table tbody td').first()).not.toBeEmpty();
 });
 
-test('Rest of the panels have no data', async () => {
+test('Rest of the panels have no data', async ({}, testInfo) => {
+  test.skip(!isDataTestLocale(testInfo), DATA_TEST_SKIP_REASON);
+
   const titles = [
     translations.templates.title,
     translations.catalogEntities.title,
@@ -188,7 +191,16 @@ test('Rest of the panels have no data', async () => {
 });
 
 test.describe(() => {
-  test.beforeAll(async () => {
+  test.beforeEach(async ({}, testInfo) => {
+    test.skip(!isDataTestLocale(testInfo), DATA_TEST_SKIP_REASON);
+  });
+
+  test.beforeAll(async ({}, testInfo) => {
+    // Never post events for other locales, they share the same backend.
+    if (!isDataTestLocale(testInfo)) {
+      return;
+    }
+
     let token = '';
     page.on('request', request => {
       if (!token && request.headers().authorization) {
