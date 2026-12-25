@@ -21,11 +21,8 @@ const appMode = process.env.APP_MODE || 'nfs';
 const startCommand = 'yarn start';
 
 const baseConfig = `${__dirname}/app-config.yaml`;
-const testConfigDir = `${__dirname}/e2e-tests/test_yamls`;
 
 const LOCALES = ['en', 'de', 'es', 'fr', 'it'] as const;
-const FRONTEND_PORT_BASE = 3000;
-const BACKEND_PORT_BASE = 7007;
 
 export default defineConfig({
   timeout: 2 * 60_000,
@@ -36,13 +33,15 @@ export default defineConfig({
 
   webServer: process.env.PLAYWRIGHT_URL
     ? []
-    : LOCALES.map((locale, i) => ({
-        command: `${startCommand} --config ${baseConfig} --config ${testConfigDir}/app-config-e2e-${locale}.yaml`,
-        url: `http://localhost:${BACKEND_PORT_BASE + i}/.backstage/health/v1/readiness`,
+    : {
+        // Locales are a pure frontend concern, so all locale projects share
+        // a single app instance.
+        command: `${startCommand} --config ${baseConfig}`,
+        url: 'http://localhost:7007/.backstage/health/v1/readiness',
         timeout: 120_000,
         reuseExistingServer: false,
         cwd: __dirname,
-      })),
+      },
 
   forbidOnly: !!process.env.CI,
 
@@ -62,12 +61,11 @@ export default defineConfig({
 
   testDir: 'e2e-tests',
 
-  projects: LOCALES.map((locale, i) => ({
+  projects: LOCALES.map(locale => ({
     name: locale,
     use: {
       channel: 'chrome' as const,
       locale,
-      baseURL: `http://localhost:${FRONTEND_PORT_BASE + i}`,
     },
   })),
 });
